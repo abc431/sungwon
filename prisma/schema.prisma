@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 네비게이션 메뉴
+model Menu {
+  id        Int    @id @default(autoincrement())
+  label     String
+  href      String @default("#")
+  sortOrder Int    @default(0) @map("sort_order")
+
+  @@map("menus")
+}
+
+// 회사 특징 (강점)
+model Feature {
+  id          Int     @id @default(autoincrement())
+  icon        String?
+  title       String
+  description String? @db.Text
+  color       String?
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  @@map("features")
+}
+
+// 제품/서비스
+model Product {
+  id          Int     @id @default(autoincrement())
+  icon        String?
+  title       String
+  description String? @db.Text
+  color       String?
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  @@map("products")
+}
+
+// 공지사항
+model Notice {
+  id          Int      @id @default(autoincrement())
+  type        String?
+  title       String
+  content     String?  @db.Text
+  color       String?
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("notices")
+}
+
+// 뉴스
+model News {
+  id          Int      @id @default(autoincrement())
+  type        String?
+  title       String
+  content     String?  @db.Text
+  color       String?
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("news")
+}
+
+// 단열재 종류 (SEO 페이지용)
+model InsulationType {
+  id              Int      @id @default(autoincrement())
+  name            String
+  slug            String?  @unique
+  description     String?  @db.Text
+  isSeoEnabled    Boolean  @default(true) @map("is_seo_enabled")
+  metaTitle       String?  @map("meta_title")
+  metaDescription String?  @db.Text @map("meta_description")
+  seoKeywords     String?  @map("seo_keywords")
+  pageTitle       String?  @map("page_title")
+  pageDescription String?  @db.Text @map("page_description")
+  quotes          Quote[]
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("insulation_types")
+}
+
+// 견적 요청
+model Quote {
+  id               Int             @id @default(autoincrement())
+  companyName      String          @map("company_name")
+  contactPerson    String          @map("contact_person")
+  phone            String
+  email            String
+  insulationTypeId Int?            @map("insulation_type_id")
+  insulationType   InsulationType? @relation(fields: [insulationTypeId], references: [id])
+  thickness        String?
+  width            String?
+  height           String?
+  filePath         String?         @map("file_path")
+  comment          String?         @db.Text
+  status           String          @default("pending")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  @@map("quotes")
+}
+
+// 관리자
+model Admin {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("admins")
+}

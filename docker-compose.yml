@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sungwon_frontend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@interni_postgres:5432/sungwon_prod
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXTAUTH_URL: https://www.sungwonweb.com
+      NODE_ENV: production
+    ports:
+      - "8082:3000"
+    volumes:
+      - ./data/uploads:/app/public/uploads
+    networks:
+      - interni_network
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      - postgres_check
+
+  postgres_check:
+    image: postgres:16-alpine
+    container_name: sungwon_postgres_check
+    command: ["sh", "-c", "until pg_isready -h interni_postgres -p 5432; do sleep 2; done"]
+    networks:
+      - interni_network
+
+networks:
+  interni_network:
+    external: true
+    name: interni_interni_public
