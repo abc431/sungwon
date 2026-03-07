@@ -40,10 +40,10 @@ async function main() {
       description:
         "네오프렌(Chloroprene Rubber) 기반 발포 고무 단열재로, 폐쇄기포 구조 덕분에 우수한 단열성과 방습성을 발휘합니다. 냉/온수 배관, 냉동/냉장 설비, 공조 덕트 등에서 결로 방지와 에너지 절감 효과가 뛰어나 산업/건축 설비 전반에 활용됩니다.",
       isSeoEnabled: true,
-      metaTitle: "CR 단열재 전문 가공 | 성원기업사",
+      metaTitle: "CR 단열재 전문 가공 | (주)성원기업사",
       metaDescription:
-        "CR 단열재 전문 가공 서비스. 30년 경험의 성원기업사에서 고품질 CR 단열재를 맞춤 제작해드립니다.",
-      seoKeywords: "CR,단열재,보일러,가공,성원기업사,견적,맞춤제작",
+        "CR 단열재 전문 가공 서비스. 30년 경험의 (주)성원기업사에서 고품질 CR 단열재를 맞춤 제작해드립니다.",
+      seoKeywords: "CR,단열재,보일러,가공,(주)성원기업사,견적,맞춤제작",
       pageTitle: "CR 단열재 전문 가공",
       pageDescription:
         "30년 전문 경험을 바탕으로 한 고품질 CR 단열재 가공 서비스를 제공합니다. 보일러 시설에 최적화된 CR 소재로 에너지 효율을 극대화합니다.",
@@ -54,10 +54,10 @@ async function main() {
       description:
         "NBR(Nitrile Butadiene Rubber) 기반 발포 고무 단열재로, 우수한 내유성과 내화학성을 갖추고 있으며 폐쇄기포 구조로 단열/방습 성능이 뛰어납니다. 가격 대비 성능이 좋아 건축/산업 전반에서 가장 널리 사용되는 범용 고무 단열재입니다.",
       isSeoEnabled: true,
-      metaTitle: "NBR 단열재 전문 가공 | 성원기업사",
+      metaTitle: "NBR 단열재 전문 가공 | (주)성원기업사",
       metaDescription:
-        "NBR 단열재 전문 가공 서비스. 30년 경험의 성원기업사에서 고품질 NBR 단열재를 맞춤 제작해드립니다.",
-      seoKeywords: "NBR,고무,단열재,보일러,가공,성원기업사,견적",
+        "NBR 단열재 전문 가공 서비스. 30년 경험의 (주)성원기업사에서 고품질 NBR 단열재를 맞춤 제작해드립니다.",
+      seoKeywords: "NBR,고무,단열재,보일러,가공,(주)성원기업사,견적",
       pageTitle: "NBR 단열재 전문 가공",
       pageDescription:
         "30년 전문 경험을 바탕으로 한 고품질 NBR 고무 단열재 가공 서비스를 제공합니다. 우수한 내유성과 내열성을 자랑하는 NBR 소재입니다.",
@@ -68,10 +68,10 @@ async function main() {
       description:
         "난연 처리를 거친 발포 스펀지로, 화재 발생 시 불꽃 확산을 억제하고 연기 발생을 최소화하여 안전성을 높입니다. 가볍고 유연하며 가공성이 뛰어나 다양한 형태로 제작 가능하며, 흡음성과 충격 흡수력이 우수합니다.",
       isSeoEnabled: true,
-      metaTitle: "SPONGE 단열재 전문 가공 | 성원기업사",
+      metaTitle: "SPONGE 단열재 전문 가공 | (주)성원기업사",
       metaDescription:
-        "SPONGE 단열재 전문 가공 서비스. 30년 경험의 성원기업사에서 고품질 SPONGE 단열재를 맞춤 제작해드립니다.",
-      seoKeywords: "SPONGE,스펀지,단열재,보일러,가공,성원기업사,견적",
+        "SPONGE 단열재 전문 가공 서비스. 30년 경험의 (주)성원기업사에서 고품질 SPONGE 단열재를 맞춤 제작해드립니다.",
+      seoKeywords: "SPONGE,스펀지,단열재,보일러,가공,(주)성원기업사,견적",
       pageTitle: "SPONGE 단열재 전문 가공",
       pageDescription:
         "30년 전문 경험을 바탕으로 한 고품질 SPONGE 단열재 가공 서비스를 제공합니다. 유연성과 내구성이 뛰어난 스펀지 소재로 맞춤 제작합니다.",
@@ -82,10 +82,10 @@ async function main() {
       description:
         "고순도 알루미나/실리카 기반의 세라믹 섬유를 압축 가공해 만든 내열 단열재로, 얇고 가벼우면서도 고온에 견딜 수 있습니다. 최대 1,260~1,600도 이상의 고온에서도 안정적인 성능을 유지하며, 열전도율이 낮아 에너지 손실을 최소화합니다.",
       isSeoEnabled: true,
-      metaTitle: "CERAMIC PAPER 단열재 전문 가공 | 성원기업사",
+      metaTitle: "CERAMIC PAPER 단열재 전문 가공 | (주)성원기업사",
       metaDescription:
-        "CERAMIC PAPER 단열재 전문 가공 서비스. 30년 경험의 성원기업사에서 고품질 CERAMIC PAPER 단열재를 맞춤 제작해드립니다.",
-      seoKeywords: "CERAMIC,세라믹,페이퍼,단열재,고온,내화,성원기업사",
+        "CERAMIC PAPER 단열재 전문 가공 서비스. 30년 경험의 (주)성원기업사에서 고품질 CERAMIC PAPER 단열재를 맞춤 제작해드립니다.",
+      seoKeywords: "CERAMIC,세라믹,페이퍼,단열재,고온,내화,(주)성원기업사",
       pageTitle: "CERAMIC PAPER 단열재 전문 가공",
       pageDescription:
         "30년 전문 경험을 바탕으로 한 고품질 CERAMIC PAPER 단열재 가공 서비스를 제공합니다. 고온 환경에서 탁월한 내화성능을 발휘합니다.",
@@ -96,10 +96,10 @@ async function main() {
       description:
         "건축 및 산업 설비에서 열 손실을 줄이고 에너지 효율을 높이기 위해 사용되는 단열/보온/보냉 재료를 통칭합니다. 종류에 따라 고무계 발포 단열재(NBR, CR), 유리섬유/암면, 발포 플라스틱, 세라믹 섬유 등으로 구분됩니다.",
       isSeoEnabled: true,
-      metaTitle: "INSULATION 단열재 전문 가공 | 성원기업사",
+      metaTitle: "INSULATION 단열재 전문 가공 | (주)성원기업사",
       metaDescription:
-        "INSULATION 단열재 전문 가공 서비스. 30년 경험의 성원기업사에서 고품질 INSULATION 단열재를 맞춤 제작해드립니다.",
-      seoKeywords: "INSULATION,단열재,보일러,가공,성원기업사,견적",
+        "INSULATION 단열재 전문 가공 서비스. 30년 경험의 (주)성원기업사에서 고품질 INSULATION 단열재를 맞춤 제작해드립니다.",
+      seoKeywords: "INSULATION,단열재,보일러,가공,(주)성원기업사,견적",
       pageTitle: "INSULATION 단열재 전문 가공",
       pageDescription:
         "30년 전문 경험을 바탕으로 한 고품질 INSULATION 단열재 가공 서비스를 제공합니다. 다양한 보일러 시설에 최적화된 범용 단열재입니다.",
@@ -110,10 +110,10 @@ async function main() {
       description:
         "천연 운모(Mica)를 얇게 가공하거나 분말을 압축해 만든 절연/단열재로, 높은 내열성과 전기 절연성을 동시에 갖춘 소재입니다. 최대 1,000도 이상의 고온에서도 안정적인 성능을 유지하며, 불연성이 뛰어나 화재 안전성이 요구되는 환경에 적합합니다.",
       isSeoEnabled: true,
-      metaTitle: "MICA 단열재 전문 가공 | 성원기업사",
+      metaTitle: "MICA 단열재 전문 가공 | (주)성원기업사",
       metaDescription:
-        "MICA 단열재 전문 가공 서비스. 30년 경험의 성원기업사에서 고품질 MICA 단열재를 맞춤 제작해드립니다.",
-      seoKeywords: "MICA,마이카,단열재,고온,내열,성원기업사",
+        "MICA 단열재 전문 가공 서비스. 30년 경험의 (주)성원기업사에서 고품질 MICA 단열재를 맞춤 제작해드립니다.",
+      seoKeywords: "MICA,마이카,단열재,고온,내열,(주)성원기업사",
       pageTitle: "MICA 단열재 전문 가공",
       pageDescription:
         "30년 전문 경험을 바탕으로 한 고품질 MICA 단열재 가공 서비스를 제공합니다. 뛰어난 내열성과 전기절연성을 자랑하는 마이카 소재입니다.",

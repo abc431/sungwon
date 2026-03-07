@@ -9,6 +9,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "공지사항",
   description: "(주)성원기업사의 공지사항을 확인하세요.",
+  alternates: {
+    canonical: "/notices",
+  },
+  openGraph: {
+    title: "공지사항 | (주)성원기업사",
+    description: "(주)성원기업사의 공지사항을 확인하세요.",
+    url: "/notices",
+  },
 };
 
 export const dynamic = "force-dynamic";

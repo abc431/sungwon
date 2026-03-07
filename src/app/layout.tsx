@@ -27,9 +27,6 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://www.sungwonweb.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "(주)성원기업사 - 보일러 단열재 전문 가공",
     description: "보일러 단열재 전문 가공업체. CR, NBR, SPONGE, CERAMIC PAPER, INSULATION, MICA 맞춤 가공.",

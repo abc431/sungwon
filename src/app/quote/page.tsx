@@ -12,6 +12,14 @@ export const metadata: Metadata = {
   title: "견적 요청",
   description:
     "(주)성원기업사에 단열재 견적을 요청하세요. 24시간 내 빠른 회신을 약속드립니다.",
+  alternates: {
+    canonical: "/quote",
+  },
+  openGraph: {
+    title: "견적 요청 | (주)성원기업사",
+    description: "(주)성원기업사에 단열재 견적을 요청하세요. 24시간 내 빠른 회신을 약속드립니다.",
+    url: "/quote",
+  },
 };
 
 async function getInsulationTypes() {

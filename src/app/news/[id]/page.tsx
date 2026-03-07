@@ -25,9 +25,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const pageUrl = `/news/${id}`;
+
   return {
     title: news.title,
     description: news.content?.slice(0, 160) || undefined,
+    alternates: {
+      canonical: pageUrl,
+    },
+    openGraph: {
+      title: news.title,
+      description: news.content?.slice(0, 160) || undefined,
+      url: pageUrl,
+    },
   };
 }
 

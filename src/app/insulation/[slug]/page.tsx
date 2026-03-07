@@ -23,13 +23,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const pageUrl = `/insulation/${slug}`;
+
   return {
     title: type.metaTitle || `${type.name} | (주)성원기업사`,
     description: type.metaDescription || type.description || undefined,
     keywords: type.seoKeywords?.split(",").map((k) => k.trim()) || undefined,
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
       title: type.metaTitle || type.name,
       description: type.metaDescription || type.description || undefined,
+      url: pageUrl,
     },
   };
 }
