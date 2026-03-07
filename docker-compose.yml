@@ -17,7 +17,8 @@ services:
     volumes:
       - ./data/uploads:/app/public/uploads
     networks:
-      - interni_network
+      - interni_public
+      - interni_internal
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
       interval: 30s
@@ -32,9 +33,12 @@ services:
     container_name: sungwon_postgres_check
     command: ["sh", "-c", "until pg_isready -h interni_postgres -p 5432; do sleep 2; done"]
     networks:
-      - interni_network
+      - interni_internal
 
 networks:
-  interni_network:
+  interni_public:
     external: true
-    name: interni_interni_public
+    name: intern_interni_public
+  interni_internal:
+    external: true
+    name: intern_interni_internal
