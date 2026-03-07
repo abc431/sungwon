@@ -1,0 +1,13 @@
+node_modules
+node_cache
+.next
+.git
+.env
+.env.local
+.env.prod
+*.md
+*.jpeg
+*.png
+.claude
+.omc
+.playwright-mcp
