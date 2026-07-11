@@ -45,7 +45,7 @@ function SidebarContent({ pathname, onNavigate }: SidebarContentProps) {
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900",
                 isActive
                   ? "bg-slate-800 text-white"
                   : "text-slate-400 hover:bg-slate-800 hover:text-white",
@@ -63,14 +63,14 @@ function SidebarContent({ pathname, onNavigate }: SidebarContentProps) {
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
         >
           <Home className="h-5 w-5" />
           사이트 보기
         </Link>
         <button
           onClick={() => signOut({ callbackUrl: "/admin/login" })}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
         >
           <LogOut className="h-5 w-5" />
           로그아웃
@@ -88,12 +88,12 @@ export function AdminSidebar() {
     <>
       {/* Mobile top bar */}
       <div className="sticky top-0 z-40 flex h-14 items-center justify-between bg-slate-900 px-4 lg:hidden">
-        <Link href="/admin" className="text-base font-bold text-white">
+        <Link href="/admin" className="rounded-sm text-base font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
           <span className="text-primary-400">(주)</span>성원기업사
         </Link>
         <button
           type="button"
-          className="rounded-md p-2 text-slate-300 hover:text-white"
+          className="rounded-md p-2 text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
           onClick={() => setMobileMenuOpen(true)}
           aria-label="메뉴 열기"
         >
@@ -115,7 +115,7 @@ export function AdminSidebar() {
               </span>
               <button
                 type="button"
-                className="rounded-md p-2 text-slate-300 hover:text-white"
+                className="rounded-md p-2 text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="메뉴 닫기"
               >
@@ -133,7 +133,7 @@ export function AdminSidebar() {
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 flex-col bg-slate-900 lg:flex">
         <div className="flex h-16 items-center px-6">
-          <Link href="/admin" className="text-lg font-bold text-white">
+          <Link href="/admin" className="rounded-sm text-lg font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
             <span className="text-primary-400">(주)</span>성원기업사
           </Link>
         </div>

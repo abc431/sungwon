@@ -85,20 +85,22 @@ export default async function AdminQuotesPage() {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/quotes/${quote.id}`}
-                          className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                          className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
                           title="상세보기"
+                          aria-label="상세보기"
                         >
-                          <Eye className="h-4 w-4" />
+                          <Eye className="h-4 w-4" aria-hidden="true" />
                         </Link>
                         {quote.filePath && (
                           <a
                             href={quote.filePath}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
                             title="첨부파일"
+                            aria-label="첨부파일 다운로드"
                           >
-                            <Download className="h-4 w-4" />
+                            <Download className="h-4 w-4" aria-hidden="true" />
                           </a>
                         )}
                         <DeleteButton

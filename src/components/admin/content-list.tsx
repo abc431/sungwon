@@ -75,10 +75,11 @@ export async function AdminContentList({ config }: Props) {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`${config.adminPath}/${item.id}/edit`}
-                          className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                          className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
                           title="수정"
+                          aria-label="수정"
                         >
-                          <Edit className="h-4 w-4" />
+                          <Edit className="h-4 w-4" aria-hidden="true" />
                         </Link>
                         <DeleteButton
                           endpoint={`/api/admin/${config.key}/${item.id}`}

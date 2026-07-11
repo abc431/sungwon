@@ -18,7 +18,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
       <nav className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-baseline gap-1.5">
+        <Link
+          href="/"
+          className="flex items-baseline gap-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+        >
           <span className="text-lg font-bold text-slate-900">
             (주)성원기업사
           </span>
@@ -33,7 +36,7 @@ export function Header() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+              className="rounded-sm text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
             >
               {item.name}
             </Link>
@@ -43,7 +46,7 @@ export function Header() {
         {/* Mobile menu button */}
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-slate-600 lg:hidden"
+          className="inline-flex items-center justify-center rounded-md p-2 text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 lg:hidden"
           onClick={() => setMobileMenuOpen(true)}
           aria-label="메뉴 열기"
         >
@@ -65,7 +68,7 @@ export function Header() {
               </span>
               <button
                 type="button"
-                className="rounded-md p-2 text-slate-600"
+                className="rounded-md p-2 text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="메뉴 닫기"
               >
@@ -79,7 +82,7 @@ export function Header() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="block rounded-lg px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50"
+                    className="block rounded-lg px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.name}
