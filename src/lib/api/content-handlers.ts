@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { requireAdminSession } from "@/lib/api/session";
 import { apiOk, apiError, handleApiError, parseIdParam } from "@/lib/api/responses";
 import { contentSchema } from "@/lib/schemas/content";
@@ -18,6 +19,7 @@ export function createContentCollectionHandlers(config: ContentConfig) {
       const validated = contentSchema.parse(body);
       const record = await config.create(validated);
 
+      revalidateTag(config.tag);
       return apiOk(record);
     } catch (error) {
       return handleApiError(
@@ -44,6 +46,7 @@ export function createContentItemHandlers(config: ContentConfig) {
       const validated = contentSchema.parse(body);
       const record = await config.update(contentId, validated);
 
+      revalidateTag(config.tag);
       return apiOk(record);
     } catch (error) {
       return handleApiError(
@@ -64,6 +67,7 @@ export function createContentItemHandlers(config: ContentConfig) {
     try {
       await config.remove(contentId);
 
+      revalidateTag(config.tag);
       return apiOk();
     } catch (error) {
       return handleApiError(

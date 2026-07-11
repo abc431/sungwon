@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
-import prisma from "@/lib/prisma";
+import { getContentList } from "@/lib/data/content";
+import { getInsulationTypes } from "@/lib/data/insulation";
+import { COMPANY } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.sungwonweb.com";
+  const baseUrl = COMPANY.url;
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -35,9 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Dynamic pages - News
-  const news = await prisma.news.findMany({
-    select: { id: true, updatedAt: true },
-  });
+  const news = await getContentList("news");
 
   const newsPages: MetadataRoute.Sitemap = news.map((item) => ({
     url: `${baseUrl}/news/${item.id}`,
@@ -47,9 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Dynamic pages - Notices
-  const notices = await prisma.notice.findMany({
-    select: { id: true, updatedAt: true },
-  });
+  const notices = await getContentList("notices");
 
   const noticePages: MetadataRoute.Sitemap = notices.map((item) => ({
     url: `${baseUrl}/notices/${item.id}`,
@@ -59,10 +57,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Dynamic pages - SEO pages for insulation types
-  const insulationTypes = await prisma.insulationType.findMany({
-    where: { isSeoEnabled: true, slug: { not: null } },
-    select: { slug: true, updatedAt: true },
-  });
+  const insulationTypes = (await getInsulationTypes()).filter(
+    (type) => type.isSeoEnabled && type.slug,
+  );
 
   const seoPages: MetadataRoute.Sitemap = insulationTypes.map((type) => ({
     url: `${baseUrl}/insulation/${type.slug}`,

@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { formatDate } from "@/lib/utils";
+import { getContentById } from "@/lib/data/content";
 import type { ContentConfig, ContentRecord } from "@/lib/content/config";
 
 interface Props {
@@ -19,7 +20,7 @@ async function getItem(
   if (!Number.isInteger(parsed)) return null;
 
   try {
-    return await config.findById(parsed);
+    return await getContentById(config.key, parsed);
   } catch (error) {
     console.error(`Failed to fetch ${config.key} detail:`, error);
     return null;

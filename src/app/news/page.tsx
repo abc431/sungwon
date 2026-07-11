@@ -5,8 +5,9 @@ const config = contentConfig.news;
 
 export const metadata = buildListMetadata(config);
 
+// Docker 빌드 시 DB가 없어 빌드타임 프리렌더 불가 — 요청 시 렌더하되
+// 데이터는 unstable_cache(1시간 + revalidateTag)로 캐시된다.
 export const dynamic = "force-dynamic";
-export const revalidate = 3600;
 
 export default function NewsPage() {
   return <ContentListPage config={config} />;

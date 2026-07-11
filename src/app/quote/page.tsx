@@ -3,10 +3,12 @@ import { ArrowLeft, Phone, Mail, Clock } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { QuoteForm } from "@/components/quote-form";
-import prisma from "@/lib/prisma";
+import { getInsulationTypes } from "@/lib/data/insulation";
 import { COMPANY } from "@/lib/constants";
 import type { Metadata } from "next";
 
+// Docker 빌드 시 DB가 없어 빌드타임 프리렌더 불가 — 요청 시 렌더하되
+// 데이터는 unstable_cache(1시간 + revalidateTag)로 캐시된다.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -23,12 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
-async function getInsulationTypes() {
+async function getTypes() {
   try {
-    const types = await prisma.insulationType.findMany({
-      orderBy: { name: "asc" },
-    });
-    return types;
+    return await getInsulationTypes();
   } catch (error) {
     console.error("Failed to fetch insulation types:", error);
     return [];
@@ -36,7 +35,7 @@ async function getInsulationTypes() {
 }
 
 export default async function QuotePage() {
-  const insulationTypes = await getInsulationTypes();
+  const insulationTypes = await getTypes();
 
   return (
     <>

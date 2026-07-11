@@ -1,5 +1,7 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
+import { INSULATION_TAG } from "@/lib/data/insulation";
 import { requireAdminSession } from "@/lib/api/session";
 import { apiOk, apiError, handleApiError, parseIdParam } from "@/lib/api/responses";
 import {
@@ -28,6 +30,7 @@ export async function PUT(request: NextRequest, { params }: Props) {
       data: toInsulationTypeData(validated),
     });
 
+    revalidateTag(INSULATION_TAG);
     return apiOk(type);
   } catch (error) {
     return handleApiError(error, "단열재 종류 수정에 실패했습니다.");
@@ -47,6 +50,7 @@ export async function DELETE(request: NextRequest, { params }: Props) {
       where: { id: typeId },
     });
 
+    revalidateTag(INSULATION_TAG);
     return apiOk();
   } catch (error) {
     return handleApiError(error, "단열재 종류 삭제에 실패했습니다.");

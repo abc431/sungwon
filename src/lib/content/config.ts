@@ -7,8 +7,10 @@ export type ContentKey = "news" | "notices";
 
 export interface ContentRecord {
   id: number;
+  type: string | null;
   title: string;
   content: string | null;
+  color: string | null;
   date: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -107,15 +109,11 @@ export function buildListMetadata(config: ContentConfig): Metadata {
   };
 }
 
-export async function buildDetailMetadata(
+export function buildDetailMetadata(
   config: ContentConfig,
+  record: ContentRecord | null,
   id: string,
-): Promise<Metadata> {
-  const parsed = Number(id);
-  const record = Number.isInteger(parsed)
-    ? await config.findById(parsed).catch(() => null)
-    : null;
-
+): Metadata {
   if (!record) {
     return { title: config.labels.notFoundTitle };
   }

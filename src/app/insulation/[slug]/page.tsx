@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import prisma from "@/lib/prisma";
+import { getInsulationTypeBySlug } from "@/lib/data/insulation";
 import type { Metadata } from "next";
 
 interface Props {
@@ -13,9 +13,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const type = await prisma.insulationType.findUnique({
-    where: { slug },
-  });
+  const type = await getInsulationTypeBySlug(slug).catch(() => null);
 
   if (!type || !type.isSeoEnabled) {
     return {
@@ -40,20 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Use dynamic rendering - no static generation at build time
+// Docker 빌드 시 DB가 없어 빌드타임 프리렌더 불가 — 요청 시 렌더하되
+// 데이터는 unstable_cache(1시간 + revalidateTag)로 캐시된다.
 export const dynamic = "force-dynamic";
-export const revalidate = 3600;
-
-async function getInsulationType(slug: string) {
-  const type = await prisma.insulationType.findUnique({
-    where: { slug },
-  });
-  return type;
-}
 
 export default async function InsulationTypePage({ params }: Props) {
   const { slug } = await params;
-  const type = await getInsulationType(slug);
+  const type = await getInsulationTypeBySlug(slug).catch(() => null);
 
   if (!type || !type.isSeoEnabled) {
     notFound();
@@ -62,7 +53,7 @@ export default async function InsulationTypePage({ params }: Props) {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-slate-50 pt-24">
+      <main className="min-h-screen bg-slate-50">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-slate-900 to-slate-800 py-20">
           <div className="container">

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { formatDateShort } from "@/lib/utils";
+import { getContentList } from "@/lib/data/content";
 import type { ContentConfig, ContentRecord } from "@/lib/content/config";
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 
 async function getItems(config: ContentConfig): Promise<ContentRecord[]> {
   try {
-    return await config.findMany();
+    return await getContentList(config.key);
   } catch (error) {
     console.error(`Failed to fetch ${config.key}:`, error);
     return [];
