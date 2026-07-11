@@ -32,6 +32,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Project invariants
+        run: npm run check
+
       - name: Build (no DB required)
         run: npm run build
         env:
