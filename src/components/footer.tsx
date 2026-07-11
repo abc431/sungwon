@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { COMPANY } from "@/lib/constants";
 
 export function Footer() {
   return (
@@ -9,7 +10,7 @@ export function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-5">
             <Link href="/" className="inline-block">
-              <span className="text-lg font-bold text-white">(주)성원기업사</span>
+              <span className="text-lg font-bold text-white">{COMPANY.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               1994년 설립. 보일러 단열재 전문 가공업체로서 CR, NBR,
@@ -52,17 +53,17 @@ export function Footer() {
               <li className="flex items-start gap-3 text-sm text-slate-400">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
                 <div>
-                  <p>대표전화: 02-462-1135</p>
-                  <p>팩스: 02-462-1139</p>
+                  <p>대표전화: {COMPANY.phone}</p>
+                  <p>팩스: {COMPANY.fax}</p>
                 </div>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-400">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
-                <span>info@sungwonweb.com</span>
+                <span>{COMPANY.email}</span>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-400">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
-                <span>경기도 김포시 양촌읍 황금1로 250-37</span>
+                <span>{COMPANY.address}</span>
               </li>
             </ul>
           </div>
@@ -71,10 +72,10 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 md:flex-row">
           <p className="text-xs text-slate-500">
-            &copy; {new Date().getFullYear()} (주)성원기업사. All rights reserved.
+            &copy; {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
           </p>
           <p className="text-xs text-slate-600">
-            사업자등록번호: 561-86-01492 | 대표: 박정호
+            사업자등록번호: {COMPANY.bizNumber} | 대표: {COMPANY.ceo}
           </p>
         </div>
       </div>

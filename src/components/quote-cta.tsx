@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { COMPANY } from "@/lib/constants";
 
 export function QuoteCTA() {
   return (
@@ -32,7 +33,7 @@ export function QuoteCTA() {
               asChild
               className="gap-2 border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
             >
-              <a href="tel:02-462-1135">
+              <a href={`tel:${COMPANY.phone}`}>
                 <Phone className="h-4 w-4" />
                 전화 문의
               </a>
