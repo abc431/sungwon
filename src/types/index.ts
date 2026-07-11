@@ -1,29 +1,4 @@
 // Database model types (extended from Prisma)
-export interface Menu {
-  id: number;
-  label: string;
-  href: string;
-  sortOrder: number;
-}
-
-export interface Feature {
-  id: number;
-  icon: string | null;
-  title: string;
-  description: string | null;
-  color: string | null;
-  sortOrder: number;
-}
-
-export interface Product {
-  id: number;
-  icon: string | null;
-  title: string;
-  description: string | null;
-  color: string | null;
-  sortOrder: number;
-}
-
 export interface Notice {
   id: number;
   type: string | null;

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
+import { randomUUID } from "crypto";
 import prisma from "@/lib/prisma";
 import { apiOk, apiError, handleApiError } from "@/lib/api/responses";
 import { quoteCreateSchema } from "@/lib/schemas/quote";
@@ -61,10 +62,9 @@ export async function POST(request: NextRequest) {
       const uploadDir = join(process.cwd(), "public", "uploads", "quotes");
       await mkdir(uploadDir, { recursive: true });
 
-      // Generate unique filename
-      const timestamp = Date.now();
+      // 타임스탬프만으로는 동시 업로드 시 충돌 가능 → UUID 결합
       const ext = file.name.split(".").pop() || "bin";
-      const filename = `quote_${timestamp}.${ext}`;
+      const filename = `quote_${Date.now()}_${randomUUID()}.${ext}`;
       const filepath = join(uploadDir, filename);
 
       // Save file
