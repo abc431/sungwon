@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { QUOTE_STATUSES } from "@/lib/schemas/quote";
 import { STATUS_META } from "@/components/ui/status-badge";
+import { toast } from "@/components/ui/toast";
 
 interface QuoteStatusSelectProps {
   quoteId: number;
@@ -39,10 +40,11 @@ export function QuoteStatusSelect({
         throw new Error("Failed to update status");
       }
 
+      toast("상태가 변경되었습니다.");
       router.refresh();
     } catch (error) {
       console.error("Failed to update status:", error);
-      alert("상태 변경에 실패했습니다.");
+      toast("상태 변경에 실패했습니다.", "error");
     } finally {
       setIsLoading(false);
     }

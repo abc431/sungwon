@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/toast";
 
 interface TypeFormProps {
   initialData?: {
@@ -64,6 +65,7 @@ export function TypeForm({ initialData }: TypeFormProps) {
         throw new Error(result.error || "저장에 실패했습니다.");
       }
 
+      toast(isEditing ? "수정되었습니다." : "저장되었습니다.");
       router.push("/admin/types");
       router.refresh();
     } catch (err) {

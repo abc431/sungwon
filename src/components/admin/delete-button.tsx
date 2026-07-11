@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2, Loader2 } from "lucide-react";
+import { toast } from "@/components/ui/toast";
 
 interface DeleteButtonProps {
   endpoint: string;
@@ -29,10 +30,11 @@ export function DeleteButton({
         throw new Error("Failed to delete");
       }
 
+      toast("삭제되었습니다.");
       router.refresh();
     } catch (error) {
       console.error("Failed to delete:", error);
-      alert("삭제에 실패했습니다.");
+      toast("삭제에 실패했습니다.", "error");
     } finally {
       setIsDeleting(false);
     }

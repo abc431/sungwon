@@ -3,6 +3,13 @@ const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
   poweredByHeader: false,
+  compiler: {
+    // 프로덕션에서 console.log 제거 (error/warn은 유지)
+    removeConsole:
+      process.env.NODE_ENV === "production"
+        ? { exclude: ["error", "warn"] }
+        : false,
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "50mb",
@@ -31,6 +38,14 @@ const nextConfig = {
         {
           key: "Referrer-Policy",
           value: "strict-origin-when-cross-origin",
+        },
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=31536000; includeSubDomains",
+        },
+        {
+          key: "Permissions-Policy",
+          value: "camera=(), microphone=(), geolocation=(), payment=()",
         },
       ],
     },
