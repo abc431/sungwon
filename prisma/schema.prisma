@@ -55,6 +55,7 @@ model Notice {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
+  @@index([date])
   @@map("notices")
 }
 
@@ -69,6 +70,7 @@ model News {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
+  @@index([date])
   @@map("news")
 }
 
@@ -109,6 +111,8 @@ model Quote {
   createdAt        DateTime        @default(now()) @map("created_at")
   updatedAt        DateTime        @updatedAt @map("updated_at")
 
+  @@index([status])
+  @@index([createdAt])
   @@map("quotes")
 }
 
