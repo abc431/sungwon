@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
+import { NextRequest } from "next/server";
 import bcrypt from "bcryptjs";
-import { authOptions } from "@/lib/auth";
-import prisma from "@/lib/prisma";
 import { z } from "zod";
+import prisma from "@/lib/prisma";
+import { requireAdminSession } from "@/lib/api/session";
+import { apiOk, apiError, handleApiError } from "@/lib/api/responses";
 
 const passwordSchema = z.object({
   currentPassword: z.string().min(1, "현재 비밀번호를 입력해주세요."),
@@ -11,11 +11,8 @@ const passwordSchema = z.object({
 });
 
 export async function PUT(request: NextRequest) {
-  const session = await getServerSession(authOptions);
-
-  if (!session) {
-    return NextResponse.json({ error: "인증이 필요합니다." }, { status: 401 });
-  }
+  const { session, response } = await requireAdminSession();
+  if (response) return response;
 
   try {
     const body = await request.json();
@@ -26,10 +23,7 @@ export async function PUT(request: NextRequest) {
     });
 
     if (!admin) {
-      return NextResponse.json(
-        { error: "관리자를 찾을 수 없습니다." },
-        { status: 404 },
-      );
+      return apiError("관리자를 찾을 수 없습니다.", 404);
     }
 
     const isValid = await bcrypt.compare(
@@ -38,10 +32,7 @@ export async function PUT(request: NextRequest) {
     );
 
     if (!isValid) {
-      return NextResponse.json(
-        { error: "현재 비밀번호가 일치하지 않습니다." },
-        { status: 400 },
-      );
+      return apiError("현재 비밀번호가 일치하지 않습니다.", 400);
     }
 
     const newHash = await bcrypt.hash(validated.newPassword, 12);
@@ -51,17 +42,8 @@ export async function PUT(request: NextRequest) {
       data: { passwordHash: newHash },
     });
 
-    return NextResponse.json({ message: "비밀번호가 변경되었습니다." });
+    return apiOk(undefined, "비밀번호가 변경되었습니다.");
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        { error: error.errors[0].message },
-        { status: 400 },
-      );
-    }
-    return NextResponse.json(
-      { error: "비밀번호 변경에 실패했습니다." },
-      { status: 500 },
-    );
+    return handleApiError(error, "비밀번호 변경에 실패했습니다.");
   }
 }

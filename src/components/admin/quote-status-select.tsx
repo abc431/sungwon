@@ -2,18 +2,24 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { QUOTE_STATUSES, type QuoteStatus } from "@/lib/schemas/quote";
 
 interface QuoteStatusSelectProps {
   quoteId: number;
   currentStatus: string;
 }
 
-const statusOptions = [
-  { value: "pending", label: "대기", color: "bg-yellow-100 text-yellow-700" },
-  { value: "processing", label: "처리중", color: "bg-blue-100 text-blue-700" },
-  { value: "completed", label: "완료", color: "bg-green-100 text-green-700" },
-  { value: "cancelled", label: "취소", color: "bg-red-100 text-red-700" },
-];
+const statusMeta: Record<QuoteStatus, { label: string; color: string }> = {
+  pending: { label: "대기", color: "bg-yellow-100 text-yellow-700" },
+  processing: { label: "처리중", color: "bg-blue-100 text-blue-700" },
+  completed: { label: "완료", color: "bg-green-100 text-green-700" },
+  cancelled: { label: "취소", color: "bg-red-100 text-red-700" },
+};
+
+const statusOptions = QUOTE_STATUSES.map((value) => ({
+  value,
+  ...statusMeta[value],
+}));
 
 export function QuoteStatusSelect({
   quoteId,

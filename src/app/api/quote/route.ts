@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
-import { z } from "zod";
 import prisma from "@/lib/prisma";
+import { apiOk, apiError, handleApiError } from "@/lib/api/responses";
+import { quoteCreateSchema } from "@/lib/schemas/quote";
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 const ALLOWED_MIME_TYPES = [
@@ -16,18 +17,6 @@ const ALLOWED_MIME_TYPES = [
   "application/octet-stream", // for .dwg files
 ];
 
-const quoteSchema = z.object({
-  companyName: z.string().min(1, "회사명을 입력해주세요").max(100),
-  contactPerson: z.string().min(1, "담당자명을 입력해주세요").max(50),
-  phone: z.string().min(1, "연락처를 입력해주세요").max(20),
-  email: z.string().email("올바른 이메일 형식을 입력해주세요"),
-  insulationTypeId: z.string().optional().nullable(),
-  thickness: z.string().max(50).optional().nullable(),
-  width: z.string().max(50).optional().nullable(),
-  height: z.string().max(50).optional().nullable(),
-  comment: z.string().max(2000).optional().nullable(),
-});
-
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
@@ -36,7 +25,7 @@ export async function POST(request: NextRequest) {
     const honeypot = formData.get("website");
     if (honeypot) {
       // Silent success for bots
-      return NextResponse.json({ success: true });
+      return apiOk();
     }
 
     // Extract form fields
@@ -53,27 +42,19 @@ export async function POST(request: NextRequest) {
     };
 
     // Validate
-    const validated = quoteSchema.parse(data);
+    const validated = quoteCreateSchema.parse(data);
 
     // Handle file upload
     let filePath: string | null = null;
     const file = formData.get("file") as File | null;
 
     if (file && file.size > 0) {
-      // Validate file size
       if (file.size > MAX_FILE_SIZE) {
-        return NextResponse.json(
-          { success: false, error: "파일 크기는 50MB를 초과할 수 없습니다." },
-          { status: 400 },
-        );
+        return apiError("파일 크기는 50MB를 초과할 수 없습니다.", 400);
       }
 
-      // Validate MIME type
       if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-        return NextResponse.json(
-          { success: false, error: "허용되지 않는 파일 형식입니다." },
-          { status: 400 },
-        );
+        return apiError("허용되지 않는 파일 형식입니다.", 400);
       }
 
       // Create upload directory
@@ -113,24 +94,8 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json({
-      success: true,
-      data: { id: quote.id },
-      message: "견적 요청이 접수되었습니다.",
-    });
+    return apiOk({ id: quote.id }, "견적 요청이 접수되었습니다.");
   } catch (error) {
-    console.error("Quote submission error:", error);
-
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        { success: false, error: error.errors[0].message },
-        { status: 400 },
-      );
-    }
-
-    return NextResponse.json(
-      { success: false, error: "견적 요청에 실패했습니다. 다시 시도해주세요." },
-      { status: 500 },
-    );
+    return handleApiError(error, "견적 요청에 실패했습니다. 다시 시도해주세요.");
   }
 }
