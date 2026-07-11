@@ -151,10 +151,13 @@ async function main() {
     },
   ];
 
-  for (const notice of notices) {
-    await prisma.notice.create({ data: notice });
+  // 자연 유니크 키가 없어 count 가드로 멱등성 확보 (재실행 시 중복 생성 방지)
+  if ((await prisma.notice.count()) === 0) {
+    await prisma.notice.createMany({ data: notices });
+    console.log(`Created ${notices.length} notices`);
+  } else {
+    console.log("Notices already exist, skipping");
   }
-  console.log(`Created ${notices.length} notices`);
 
   // Real news from production
   const newsItems = [
@@ -174,10 +177,12 @@ async function main() {
     },
   ];
 
-  for (const news of newsItems) {
-    await prisma.news.create({ data: news });
+  if ((await prisma.news.count()) === 0) {
+    await prisma.news.createMany({ data: newsItems });
+    console.log(`Created ${newsItems.length} news items`);
+  } else {
+    console.log("News already exist, skipping");
   }
-  console.log(`Created ${newsItems.length} news items`);
 
   console.log("Seeding completed!");
 }

@@ -31,13 +31,23 @@ sungwon/
 │   │   ├── admin/            # 관리자 (인증, CRUD)
 │   │   └── api/              # API Routes
 │   ├── components/           # 컴포넌트
-│   │   ├── ui/               # 공통 UI
+│   │   ├── ui/               # 공통 UI 프리미티브 (button, card, input, select,
+│   │   │                     #   label, form-field, table, status-badge, toast)
+│   │   ├── content/          # news/notices 공유 페이지 컴포넌트
 │   │   └── admin/            # 관리자 전용
-│   ├── lib/                  # 유틸리티
-│   └── types/                # TypeScript 타입
+│   ├── lib/
+│   │   ├── api/              # requireAdminSession, apiOk/apiError, CRUD 팩토리
+│   │   ├── schemas/          # zod 스키마 (단일 소스 — 라우트에 중복 선언 금지)
+│   │   ├── content/          # news/notices config (라벨·경로·delegate)
+│   │   ├── data/             # unstable_cache 데이터 계층 (공개 읽기 전용)
+│   │   └── constants.ts      # COMPANY 연락처 SSOT
+│   ├── fonts/                # Pretendard variable (self-hosted)
+│   └── types/                # TypeScript 타입 (ApiResponse 등)
+├── scripts/
+│   └── check-invariants.mjs  # 프로젝트 불변식 체커 (CI 강제)
 ├── prisma/
 │   ├── schema.prisma         # DB 스키마
-│   └── seed.ts               # 시드 데이터
+│   └── seed.ts               # 시드 데이터 (멱등 — 재실행 안전)
 ├── Dockerfile
 └── docker-compose.yml
 ```
@@ -51,12 +61,44 @@ npm run dev
 # 빌드
 npm run build
 
+# 검증 (커밋 전 전부 통과 필수)
+npm run lint               # ESLint
+npx tsc --noEmit           # 타입체크
+npm test                   # vitest 단위 테스트
+npm run check              # 프로젝트 불변식 체커
+npm run build              # DATABASE_URL 없이도 성공해야 함
+
 # Prisma
 npm run prisma:generate    # 클라이언트 생성
 npm run prisma:migrate     # 마이그레이션
 npm run prisma:studio      # GUI 브라우저
 npm run prisma:seed        # 시드 데이터
 ```
+
+## 코딩 원칙 (Karpathy 4원칙)
+
+> 정본: knot 볼트 `wiki/karpathy-4-coding-principles.md` — 여기는 포인터 + 한 줄 요약만.
+
+1. **Think Before Coding** — 가정·트레이드오프를 먼저 드러내고, 추측 대신 질문
+2. **Simplicity First** — 최소 코드. 추측성 추상화·방어적 에러 처리 금지 (200줄을 50줄로)
+3. **Surgical Changes** — 요청과 무관한 인접 코드 리팩토링/리포맷 금지. 변경된 모든 줄이 요청으로 추적 가능해야 함
+4. **Goal-Driven Execution** — 작업을 검증 가능한 성공 기준으로 변환 (재현 → 통과)
+
+## 캐싱 전략 (책임 지도)
+
+**전제**: Docker 빌드 시 DB가 없음 → 페이지는 `force-dynamic` 유지 (ISR 전환 금지, 빈 페이지가 빌드에 구워짐).
+캐싱은 **데이터 계층**(`src/lib/data/`)의 `unstable_cache`(1시간)가 담당한다.
+
+| 태그 | 캐시되는 읽기 | 무효화하는 뮤테이션 |
+| --- | --- | --- |
+| `news` / `notices` | 공개 목록·상세·홈 최신글·sitemap | content CRUD 팩토리 (`content-handlers.ts`) |
+| `insulation-types` | 견적 폼 셀렉트, insulation 페이지, sitemap | types CRUD 라우트 |
+
+규칙:
+- 새 공개 읽기를 추가하면 **반드시 태그를 걸고**, 해당 데이터의 모든 뮤테이션 경로에서 `revalidateTag` 호출
+- `revalidateTag`는 DB 커밋 **후에** 호출 (전에 하면 stale 재캐시)
+- admin 읽기는 캐시하지 않는다 (prisma 직접 호출)
+- `force-dynamic`과 `export const revalidate` 동시 선언 금지 (체커가 차단)
 
 ## 코딩 컨벤션
 
@@ -467,6 +509,28 @@ docker exec -it interni_postgres psql -U interni -d sungwon_prod
 
 이 섹션은 Claude가 반복하지 말아야 할 실수와 학습 내용을 기록합니다.
 
+### 2026-07
+
+#### 캐싱/설정
+
+- ❌ `force-dynamic` + `export const revalidate` 동시 선언 — revalidate가 조용히 무시됨 (매 요청 DB 조회 발생했었음)
+- ✅ 캐싱은 데이터 계층 `unstable_cache` + 뮤테이션 후 `revalidateTag` (위 "캐싱 전략" 참조)
+- ❌ 디자인 토큰 선언만 하고 로드 안 함 — `--font-pretendard`가 정의 없이 참조되어 사이트 전체가 system-ui 폴백 (린트·빌드는 초록)
+- ✅ `next/font` 소스를 제거·변경하면 CSS 변수가 실제 정의되는지 렌더 결과로 확인
+
+#### API/데이터
+
+- ❌ 클라이언트가 보낸 문자열을 무검증 저장 (Quote.status에 임의 문자열 저장됐었음) — 반드시 zod enum
+- ❌ sitemap 등 catch 없는 DB 조회 — DB 장애 시 500. 정적 폴백을 반환할 것
+- ❌ 시드에 plain `.create` — 재실행마다 중복 생성. count 가드 또는 upsert
+- ❌ 업로드 파일명을 타임스탬프만으로 — 동시 업로드 충돌. UUID 결합
+- ✅ admin PUT/PATCH는 부분 업데이트 시 기존 상태 위에 병합 (knot `preserve-unset-on-partial-update` 참조)
+
+#### 프로세스
+
+- ✅ 반복 방지가 필요한 실수는 문서가 아니라 `scripts/check-invariants.mjs`에 규칙으로 추가 (문서는 안 읽히지만 CI는 강제됨)
+- ✅ 로컬 스모크: `npm start` 전에 포트 3000 점유 프로세스 확인 — 죽지 않은 이전 서버가 stale 빌드를 서빙해 검증을 오염시킴
+
 ### 2026-01
 
 #### Prisma
@@ -499,4 +563,4 @@ PR 리뷰 시 실수를 발견하면 이 섹션에 추가합니다:
 
 ---
 
-_Last updated: 2026-01-20_
+_Last updated: 2026-07-12_

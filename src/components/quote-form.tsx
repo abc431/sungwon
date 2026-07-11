@@ -4,7 +4,9 @@ import { useState } from "react";
 import { Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { FormField } from "@/components/ui/form-field";
 import type { InsulationType } from "@/types";
 
 interface QuoteFormProps {
@@ -102,46 +104,25 @@ export function QuoteForm({ insulationTypes }: QuoteFormProps) {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        {/* Company Name */}
-        <div>
-          <label
-            htmlFor="companyName"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            회사명 <span className="text-red-500">*</span>
-          </label>
+        <FormField label="회사명" htmlFor="companyName" required>
           <Input
             id="companyName"
             name="companyName"
             required
             placeholder="(주)성원기업사"
           />
-        </div>
+        </FormField>
 
-        {/* Contact Person */}
-        <div>
-          <label
-            htmlFor="contactPerson"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            담당자명 <span className="text-red-500">*</span>
-          </label>
+        <FormField label="담당자명" htmlFor="contactPerson" required>
           <Input
             id="contactPerson"
             name="contactPerson"
             required
             placeholder="홍길동"
           />
-        </div>
+        </FormField>
 
-        {/* Phone */}
-        <div>
-          <label
-            htmlFor="phone"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            연락처 <span className="text-red-500">*</span>
-          </label>
+        <FormField label="연락처" htmlFor="phone" required>
           <Input
             id="phone"
             name="phone"
@@ -149,16 +130,9 @@ export function QuoteForm({ insulationTypes }: QuoteFormProps) {
             required
             placeholder="010-1234-5678"
           />
-        </div>
+        </FormField>
 
-        {/* Email */}
-        <div>
-          <label
-            htmlFor="email"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            이메일 <span className="text-red-500">*</span>
-          </label>
+        <FormField label="이메일" htmlFor="email" required>
           <Input
             id="email"
             name="email"
@@ -166,72 +140,37 @@ export function QuoteForm({ insulationTypes }: QuoteFormProps) {
             required
             placeholder="example@company.com"
           />
-        </div>
+        </FormField>
 
-        {/* Insulation Type */}
-        <div>
-          <label
-            htmlFor="insulationTypeId"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            단열재 종류
-          </label>
-          <select
-            id="insulationTypeId"
-            name="insulationTypeId"
-            className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-          >
+        <FormField label="단열재 종류" htmlFor="insulationTypeId">
+          <Select id="insulationTypeId" name="insulationTypeId">
             <option value="">선택해주세요</option>
             {insulationTypes.map((type) => (
               <option key={type.id} value={type.id}>
                 {type.name}
               </option>
             ))}
-          </select>
-        </div>
+          </Select>
+        </FormField>
 
-        {/* Thickness */}
-        <div>
-          <label
-            htmlFor="thickness"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            두께 (mm)
-          </label>
+        <FormField label="두께 (mm)" htmlFor="thickness">
           <Input id="thickness" name="thickness" placeholder="예: 50mm" />
-        </div>
+        </FormField>
 
-        {/* Width */}
-        <div>
-          <label
-            htmlFor="width"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            폭 (mm)
-          </label>
+        <FormField label="폭 (mm)" htmlFor="width">
           <Input id="width" name="width" placeholder="예: 600mm" />
-        </div>
+        </FormField>
 
-        {/* Height */}
-        <div>
-          <label
-            htmlFor="height"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            길이 (mm)
-          </label>
+        <FormField label="길이 (mm)" htmlFor="height">
           <Input id="height" name="height" placeholder="예: 1200mm" />
-        </div>
+        </FormField>
       </div>
 
-      {/* File Upload */}
-      <div>
-        <label
-          htmlFor="file"
-          className="mb-2 block text-sm font-medium text-slate-700"
-        >
-          첨부파일 (도면, 사양서 등)
-        </label>
+      <FormField
+        label="첨부파일 (도면, 사양서 등)"
+        htmlFor="file"
+        hint="최대 50MB, 허용 형식: PDF, DOC, XLS, DWG, JPG, PNG"
+      >
         <Input
           id="file"
           name="file"
@@ -239,26 +178,16 @@ export function QuoteForm({ insulationTypes }: QuoteFormProps) {
           accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.jpg,.jpeg,.png"
           className="file:mr-4 file:rounded-lg file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100"
         />
-        <p className="mt-1 text-xs text-slate-500">
-          최대 50MB, 허용 형식: PDF, DOC, XLS, DWG, JPG, PNG
-        </p>
-      </div>
+      </FormField>
 
-      {/* Comment */}
-      <div>
-        <label
-          htmlFor="comment"
-          className="mb-2 block text-sm font-medium text-slate-700"
-        >
-          요청사항
-        </label>
+      <FormField label="요청사항" htmlFor="comment">
         <Textarea
           id="comment"
           name="comment"
           rows={4}
           placeholder="추가 요청사항이나 문의사항을 입력해주세요."
         />
-      </div>
+      </FormField>
 
       {/* Submit */}
       <Button

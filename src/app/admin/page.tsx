@@ -1,5 +1,17 @@
+import Link from "next/link";
 import { FileText, Bell, Newspaper, Package } from "lucide-react";
 import prisma from "@/lib/prisma";
+import { Card } from "@/components/ui/card";
+import { StatusBadge } from "@/components/ui/status-badge";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableEmpty,
+} from "@/components/ui/table";
 
 async function getDashboardStats() {
   const [quotesCount, noticesCount, newsCount, typesCount, recentQuotes] =
@@ -38,7 +50,7 @@ export default async function AdminDashboardPage() {
       count: stats.quotesCount,
       pending: stats.pendingQuotes,
       icon: FileText,
-      color: "bg-blue-500",
+      color: "bg-primary-500",
       href: "/admin/quotes",
     },
     {
@@ -74,10 +86,10 @@ export default async function AdminDashboardPage() {
       {/* Stats Cards */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
-          <a
+          <Link
             key={card.name}
             href={card.href}
-            className="rounded-xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
           >
             <div className="flex items-center justify-between">
               <div
@@ -95,82 +107,53 @@ export default async function AdminDashboardPage() {
               {card.count}
             </p>
             <p className="text-sm text-slate-600">{card.name}</p>
-          </a>
+          </Link>
         ))}
       </div>
 
       {/* Recent Quotes */}
       <div className="mt-8">
         <h2 className="text-lg font-semibold text-slate-900">최근 견적 요청</h2>
-        <div className="mt-4 overflow-hidden rounded-xl bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200">
-            <thead className="bg-slate-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                  회사명
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                  담당자
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                  단열재
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                  상태
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                  일시
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
-              {stats.recentQuotes.length > 0 ? (
-                stats.recentQuotes.map((quote) => (
-                  <tr key={quote.id} className="hover:bg-slate-50">
-                    <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900">
-                      {quote.companyName}
-                    </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                      {quote.contactPerson}
-                    </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                      {quote.insulationType?.name || "-"}
-                    </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm">
-                      <span
-                        className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ${
-                          quote.status === "pending"
-                            ? "bg-yellow-100 text-yellow-700"
-                            : quote.status === "completed"
-                              ? "bg-green-100 text-green-700"
-                              : "bg-slate-100 text-slate-700"
-                        }`}
-                      >
-                        {quote.status === "pending"
-                          ? "대기"
-                          : quote.status === "completed"
-                            ? "완료"
-                            : quote.status}
-                      </span>
-                    </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                      {new Date(quote.createdAt).toLocaleDateString("ko-KR")}
-                    </td>
-                  </tr>
-                ))
-              ) : (
+        <Card className="mt-4 overflow-hidden">
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
                 <tr>
-                  <td
-                    colSpan={5}
-                    className="px-6 py-8 text-center text-sm text-slate-500"
-                  >
-                    견적 요청이 없습니다.
-                  </td>
+                  <TableHead>회사명</TableHead>
+                  <TableHead>담당자</TableHead>
+                  <TableHead>단열재</TableHead>
+                  <TableHead>상태</TableHead>
+                  <TableHead>일시</TableHead>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {stats.recentQuotes.length > 0 ? (
+                  stats.recentQuotes.map((quote) => (
+                    <TableRow key={quote.id}>
+                      <TableCell className="font-medium text-slate-900">
+                        {quote.companyName}
+                      </TableCell>
+                      <TableCell className="text-slate-600">
+                        {quote.contactPerson}
+                      </TableCell>
+                      <TableCell className="text-slate-600">
+                        {quote.insulationType?.name || "-"}
+                      </TableCell>
+                      <TableCell>
+                        <StatusBadge status={quote.status} />
+                      </TableCell>
+                      <TableCell className="text-slate-600">
+                        {new Date(quote.createdAt).toLocaleDateString("ko-KR")}
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableEmpty colSpan={5}>견적 요청이 없습니다.</TableEmpty>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </Card>
       </div>
     </div>
   );

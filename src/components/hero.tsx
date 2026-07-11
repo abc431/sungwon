@@ -31,7 +31,7 @@ export function Hero() {
             <h1 className="mt-4 md:mt-6 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-6xl">
               보일러 단열재
               <br />
-              <span className="text-blue-600">전문 가공</span>
+              <span className="text-primary-600">전문 가공</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 lg:max-w-none">
@@ -94,10 +94,10 @@ export function Hero() {
                   <p className="mt-2 text-2xl font-bold text-slate-900">CR/NBR</p>
                   <p className="mt-1 text-sm text-slate-600">발포 고무 계열</p>
                 </div>
-                <div className="rounded-2xl bg-blue-50/50 backdrop-blur-md p-6 ring-1 ring-blue-100">
-                  <p className="text-xs font-medium uppercase tracking-wider text-blue-600">견적 문의</p>
-                  <p className="mt-2 text-2xl font-bold text-blue-700">Fast</p>
-                  <p className="mt-1 text-sm text-blue-600/80">24시간 내 회신</p>
+                <div className="rounded-2xl bg-primary-50/50 backdrop-blur-md p-6 ring-1 ring-primary-100">
+                  <p className="text-xs font-medium uppercase tracking-wider text-primary-600">견적 문의</p>
+                  <p className="mt-2 text-2xl font-bold text-primary-700">Fast</p>
+                  <p className="mt-1 text-sm text-primary-600/80">24시간 내 회신</p>
                 </div>
               </div>
             </div>

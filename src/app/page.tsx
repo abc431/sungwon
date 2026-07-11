@@ -5,22 +5,17 @@ import { Products } from "@/components/products";
 import { NewsSection } from "@/components/news-section";
 import { QuoteCTA } from "@/components/quote-cta";
 import { Footer } from "@/components/footer";
-import prisma from "@/lib/prisma";
+import { getLatestContent } from "@/lib/data/content";
 
+// Docker 빌드 시 DB가 없어 빌드타임 프리렌더 불가 — 요청 시 렌더하되
+// 데이터는 unstable_cache(1시간 + revalidateTag)로 캐시된다.
 export const dynamic = "force-dynamic";
-export const revalidate = 3600; // Revalidate every hour
 
 async function getHomeData() {
   try {
     const [news, notices] = await Promise.all([
-      prisma.news.findMany({
-        orderBy: { date: "desc" },
-        take: 5,
-      }),
-      prisma.notice.findMany({
-        orderBy: { date: "desc" },
-        take: 5,
-      }),
+      getLatestContent("news", 5),
+      getLatestContent("notices", 5),
     ]);
 
     return { news, notices };

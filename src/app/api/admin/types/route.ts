@@ -1,59 +1,29 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { z } from "zod";
-import { authOptions } from "@/lib/auth";
+import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
-
-const typeSchema = z.object({
-  name: z.string().min(1, "이름을 입력해주세요"),
-  slug: z.string().optional(),
-  description: z.string().optional(),
-  isSeoEnabled: z.boolean().default(true),
-  metaTitle: z.string().optional(),
-  metaDescription: z.string().optional(),
-  seoKeywords: z.string().optional(),
-  pageTitle: z.string().optional(),
-  pageDescription: z.string().optional(),
-});
+import { INSULATION_TAG } from "@/lib/data/insulation";
+import { requireAdminSession } from "@/lib/api/session";
+import { apiOk, handleApiError } from "@/lib/api/responses";
+import {
+  insulationTypeSchema,
+  toInsulationTypeData,
+} from "@/lib/schemas/insulation";
 
 export async function POST(request: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const { response } = await requireAdminSession();
+  if (response) return response;
 
   try {
     const body = await request.json();
-    const validated = typeSchema.parse(body);
+    const validated = insulationTypeSchema.parse(body);
 
     const type = await prisma.insulationType.create({
-      data: {
-        name: validated.name,
-        slug: validated.slug || null,
-        description: validated.description || null,
-        isSeoEnabled: validated.isSeoEnabled,
-        metaTitle: validated.metaTitle || null,
-        metaDescription: validated.metaDescription || null,
-        seoKeywords: validated.seoKeywords || null,
-        pageTitle: validated.pageTitle || null,
-        pageDescription: validated.pageDescription || null,
-      },
+      data: toInsulationTypeData(validated),
     });
 
-    return NextResponse.json({ success: true, data: type });
+    revalidateTag(INSULATION_TAG);
+    return apiOk(type);
   } catch (error) {
-    console.error("Failed to create type:", error);
-
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        { error: error.errors[0].message },
-        { status: 400 },
-      );
-    }
-
-    return NextResponse.json(
-      { error: "Failed to create type" },
-      { status: 500 },
-    );
+    return handleApiError(error, "단열재 종류 생성에 실패했습니다.");
   }
 }

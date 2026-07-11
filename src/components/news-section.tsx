@@ -17,7 +17,7 @@ export function NewsSection({ news, notices }: NewsSectionProps) {
           <div>
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                공지사항
+                뉴스
               </h2>
               <Link
                 href="/news"
@@ -56,7 +56,9 @@ export function NewsSection({ news, notices }: NewsSectionProps) {
           {/* Notices */}
           <div>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">공지사항</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                공지사항
+              </h2>
               <Link
                 href="/notices"
                 className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900"

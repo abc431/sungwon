@@ -3,9 +3,12 @@ import { ArrowLeft, Phone, Mail, Clock } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { QuoteForm } from "@/components/quote-form";
-import prisma from "@/lib/prisma";
+import { getInsulationTypes } from "@/lib/data/insulation";
+import { COMPANY } from "@/lib/constants";
 import type { Metadata } from "next";
 
+// Docker 빌드 시 DB가 없어 빌드타임 프리렌더 불가 — 요청 시 렌더하되
+// 데이터는 unstable_cache(1시간 + revalidateTag)로 캐시된다.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -22,12 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
-async function getInsulationTypes() {
+async function getTypes() {
   try {
-    const types = await prisma.insulationType.findMany({
-      orderBy: { name: "asc" },
-    });
-    return types;
+    return await getInsulationTypes();
   } catch (error) {
     console.error("Failed to fetch insulation types:", error);
     return [];
@@ -35,12 +35,12 @@ async function getInsulationTypes() {
 }
 
 export default async function QuotePage() {
-  const insulationTypes = await getInsulationTypes();
+  const insulationTypes = await getTypes();
 
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-slate-50 pt-24">
+      <main className="min-h-screen bg-slate-50">
         <div className="container py-12">
           {/* Breadcrumb */}
           <Link
@@ -81,7 +81,7 @@ export default async function QuotePage() {
                   <ul className="mt-4 space-y-4">
                     <li>
                       <a
-                        href="tel:02-000-0000"
+                        href={`tel:${COMPANY.phone}`}
                         className="flex items-center gap-3 rounded-lg bg-slate-50 p-3 transition-colors hover:bg-slate-100"
                       >
                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-100">
@@ -89,17 +89,17 @@ export default async function QuotePage() {
                         </div>
                         <div>
                           <p className="font-medium text-slate-900">
-                            02-000-0000
+                            {COMPANY.phone}
                           </p>
                           <p className="text-xs text-slate-500">
-                            평일 09:00-18:00
+                            {COMPANY.hours}
                           </p>
                         </div>
                       </a>
                     </li>
                     <li>
                       <a
-                        href="mailto:info@sungwonweb.com"
+                        href={`mailto:${COMPANY.email}`}
                         className="flex items-center gap-3 rounded-lg bg-slate-50 p-3 transition-colors hover:bg-slate-100"
                       >
                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-100">
@@ -107,7 +107,7 @@ export default async function QuotePage() {
                         </div>
                         <div>
                           <p className="font-medium text-slate-900">
-                            info@sungwonweb.com
+                            {COMPANY.email}
                           </p>
                           <p className="text-xs text-slate-500">24시간 접수</p>
                         </div>

@@ -2,18 +2,20 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { QUOTE_STATUSES } from "@/lib/schemas/quote";
+import { STATUS_META } from "@/components/ui/status-badge";
+import { toast } from "@/components/ui/toast";
 
 interface QuoteStatusSelectProps {
   quoteId: number;
   currentStatus: string;
 }
 
-const statusOptions = [
-  { value: "pending", label: "대기", color: "bg-yellow-100 text-yellow-700" },
-  { value: "processing", label: "처리중", color: "bg-blue-100 text-blue-700" },
-  { value: "completed", label: "완료", color: "bg-green-100 text-green-700" },
-  { value: "cancelled", label: "취소", color: "bg-red-100 text-red-700" },
-];
+const statusOptions = QUOTE_STATUSES.map((value) => ({
+  value,
+  label: STATUS_META[value].label,
+  color: STATUS_META[value].className,
+}));
 
 export function QuoteStatusSelect({
   quoteId,
@@ -38,10 +40,11 @@ export function QuoteStatusSelect({
         throw new Error("Failed to update status");
       }
 
+      toast("상태가 변경되었습니다.");
       router.refresh();
     } catch (error) {
       console.error("Failed to update status:", error);
-      alert("상태 변경에 실패했습니다.");
+      toast("상태 변경에 실패했습니다.", "error");
     } finally {
       setIsLoading(false);
     }
