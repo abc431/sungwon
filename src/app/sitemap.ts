@@ -36,37 +36,40 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic pages - News
-  const news = await getContentList("news");
+  // DB 장애 시 500 대신 정적 페이지만이라도 노출
+  try {
+    const [news, notices, allTypes] = await Promise.all([
+      getContentList("news"),
+      getContentList("notices"),
+      getInsulationTypes(),
+    ]);
 
-  const newsPages: MetadataRoute.Sitemap = news.map((item) => ({
-    url: `${baseUrl}/news/${item.id}`,
-    lastModified: item.updatedAt,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
+    const newsPages: MetadataRoute.Sitemap = news.map((item) => ({
+      url: `${baseUrl}/news/${item.id}`,
+      lastModified: item.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    }));
 
-  // Dynamic pages - Notices
-  const notices = await getContentList("notices");
+    const noticePages: MetadataRoute.Sitemap = notices.map((item) => ({
+      url: `${baseUrl}/notices/${item.id}`,
+      lastModified: item.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    }));
 
-  const noticePages: MetadataRoute.Sitemap = notices.map((item) => ({
-    url: `${baseUrl}/notices/${item.id}`,
-    lastModified: item.updatedAt,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
+    const seoPages: MetadataRoute.Sitemap = allTypes
+      .filter((type) => type.isSeoEnabled && type.slug)
+      .map((type) => ({
+        url: `${baseUrl}/insulation/${type.slug}`,
+        lastModified: type.updatedAt,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      }));
 
-  // Dynamic pages - SEO pages for insulation types
-  const insulationTypes = (await getInsulationTypes()).filter(
-    (type) => type.isSeoEnabled && type.slug,
-  );
-
-  const seoPages: MetadataRoute.Sitemap = insulationTypes.map((type) => ({
-    url: `${baseUrl}/insulation/${type.slug}`,
-    lastModified: type.updatedAt,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...newsPages, ...noticePages, ...seoPages];
+    return [...staticPages, ...newsPages, ...noticePages, ...seoPages];
+  } catch (error) {
+    console.error("Failed to build dynamic sitemap entries:", error);
+    return staticPages;
+  }
 }
