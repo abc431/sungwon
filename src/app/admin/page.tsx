@@ -38,7 +38,7 @@ export default async function AdminDashboardPage() {
       count: stats.quotesCount,
       pending: stats.pendingQuotes,
       icon: FileText,
-      color: "bg-blue-500",
+      color: "bg-primary-500",
       href: "/admin/quotes",
     },
     {
