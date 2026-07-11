@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Plus, Edit } from "lucide-react";
 import prisma from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
-import { DeleteContentButton } from "@/components/admin/delete-content-button";
+import { DeleteButton } from "@/components/admin/delete-button";
 
 async function getTypes() {
   const types = await prisma.insulationType.findMany({
@@ -91,10 +91,7 @@ export default async function AdminTypesPage() {
                       >
                         <Edit className="h-4 w-4" />
                       </Link>
-                      <DeleteContentButton
-                        contentId={type.id}
-                        contentType="types"
-                      />
+                      <DeleteButton endpoint={`/api/admin/types/${type.id}`} />
                     </div>
                   </td>
                 </tr>

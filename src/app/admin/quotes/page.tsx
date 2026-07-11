@@ -3,7 +3,7 @@ import { Eye, Download, Trash2 } from "lucide-react";
 import prisma from "@/lib/prisma";
 import { formatDateShort } from "@/lib/utils";
 import { QuoteStatusSelect } from "@/components/admin/quote-status-select";
-import { DeleteQuoteButton } from "@/components/admin/delete-quote-button";
+import { DeleteButton } from "@/components/admin/delete-button";
 
 async function getQuotes() {
   const quotes = await prisma.quote.findMany({
@@ -107,7 +107,9 @@ export default async function AdminQuotesPage() {
                             <Download className="h-4 w-4" />
                           </a>
                         )}
-                        <DeleteQuoteButton quoteId={quote.id} />
+                        <DeleteButton
+                          endpoint={`/api/admin/quotes/${quote.id}`}
+                        />
                       </div>
                     </td>
                   </tr>

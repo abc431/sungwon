@@ -4,25 +4,29 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2, Loader2 } from "lucide-react";
 
-interface DeleteQuoteButtonProps {
-  quoteId: number;
+interface DeleteButtonProps {
+  endpoint: string;
+  confirmMessage?: string;
 }
 
-export function DeleteQuoteButton({ quoteId }: DeleteQuoteButtonProps) {
+export function DeleteButton({
+  endpoint,
+  confirmMessage = "정말 삭제하시겠습니까?",
+}: DeleteButtonProps) {
   const router = useRouter();
   const [isDeleting, setIsDeleting] = useState(false);
 
   async function handleDelete() {
-    if (!confirm("정말 삭제하시겠습니까?")) return;
+    if (!confirm(confirmMessage)) return;
 
     setIsDeleting(true);
     try {
-      const response = await fetch(`/api/admin/quotes/${quoteId}`, {
+      const response = await fetch(endpoint, {
         method: "DELETE",
       });
 
       if (!response.ok) {
-        throw new Error("Failed to delete quote");
+        throw new Error("Failed to delete");
       }
 
       router.refresh();
