@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 
 function LoginForm() {
@@ -64,13 +65,7 @@ function LoginForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div>
-          <label
-            htmlFor="username"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            아이디
-          </label>
+        <FormField label="아이디" htmlFor="username">
           <Input
             id="username"
             name="username"
@@ -78,15 +73,9 @@ function LoginForm() {
             placeholder="admin"
             autoComplete="username"
           />
-        </div>
+        </FormField>
 
-        <div>
-          <label
-            htmlFor="password"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            비밀번호
-          </label>
+        <FormField label="비밀번호" htmlFor="password">
           <Input
             id="password"
             name="password"
@@ -95,7 +84,7 @@ function LoginForm() {
             placeholder="••••••••"
             autoComplete="current-password"
           />
-        </div>
+        </FormField>
 
         <Button type="submit" className="w-full" disabled={isLoading}>
           {isLoading ? (

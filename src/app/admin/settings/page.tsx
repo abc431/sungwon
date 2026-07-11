@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Loader2, Save, CheckCircle, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 
 function PasswordInput({
@@ -125,28 +126,20 @@ export default function AdminSettingsPage() {
           )}
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div>
-              <label
-                htmlFor="currentPassword"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
-                현재 비밀번호
-              </label>
+            <FormField label="현재 비밀번호" htmlFor="currentPassword">
               <PasswordInput
                 id="currentPassword"
                 name="currentPassword"
                 required
                 autoComplete="current-password"
               />
-            </div>
+            </FormField>
 
-            <div>
-              <label
-                htmlFor="newPassword"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
-                새 비밀번호
-              </label>
+            <FormField
+              label="새 비밀번호"
+              htmlFor="newPassword"
+              hint="6자 이상 입력해주세요."
+            >
               <PasswordInput
                 id="newPassword"
                 name="newPassword"
@@ -154,18 +147,9 @@ export default function AdminSettingsPage() {
                 minLength={6}
                 autoComplete="new-password"
               />
-              <p className="mt-1 text-xs text-slate-500">
-                6자 이상 입력해주세요.
-              </p>
-            </div>
+            </FormField>
 
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
-                새 비밀번호 확인
-              </label>
+            <FormField label="새 비밀번호 확인" htmlFor="confirmPassword">
               <PasswordInput
                 id="confirmPassword"
                 name="confirmPassword"
@@ -173,7 +157,7 @@ export default function AdminSettingsPage() {
                 minLength={6}
                 autoComplete="new-password"
               />
-            </div>
+            </FormField>
 
             <Button type="submit" disabled={isLoading} className="w-full">
               {isLoading ? (

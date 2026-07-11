@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -82,13 +83,7 @@ export function TypeForm({ initialData }: TypeFormProps) {
 
       {/* Basic Info */}
       <div className="grid gap-6 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="name"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            이름 <span className="text-red-500">*</span>
-          </label>
+        <FormField label="이름" htmlFor="name" required>
           <Input
             id="name"
             name="name"
@@ -96,34 +91,23 @@ export function TypeForm({ initialData }: TypeFormProps) {
             defaultValue={initialData?.name || ""}
             placeholder="글라스울"
           />
-        </div>
+        </FormField>
 
-        <div>
-          <label
-            htmlFor="slug"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            슬러그 (URL)
-          </label>
+        <FormField
+          label="슬러그 (URL)"
+          htmlFor="slug"
+          hint="SEO 페이지 URL에 사용됩니다. (예: /insulation/glass-wool)"
+        >
           <Input
             id="slug"
             name="slug"
             defaultValue={initialData?.slug || ""}
             placeholder="glass-wool"
           />
-          <p className="mt-1 text-xs text-slate-500">
-            SEO 페이지 URL에 사용됩니다. (예: /insulation/glass-wool)
-          </p>
-        </div>
+        </FormField>
       </div>
 
-      <div>
-        <label
-          htmlFor="description"
-          className="mb-2 block text-sm font-medium text-slate-700"
-        >
-          설명
-        </label>
+      <FormField label="설명" htmlFor="description">
         <Textarea
           id="description"
           name="description"
@@ -131,7 +115,7 @@ export function TypeForm({ initialData }: TypeFormProps) {
           defaultValue={initialData?.description || ""}
           placeholder="단열재에 대한 간략한 설명"
         />
-      </div>
+      </FormField>
 
       {/* SEO Settings */}
       <div className="border-t pt-6">
@@ -155,44 +139,26 @@ export function TypeForm({ initialData }: TypeFormProps) {
         </div>
 
         <div className="mt-4 grid gap-6 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="metaTitle"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              메타 타이틀
-            </label>
+          <FormField label="메타 타이틀" htmlFor="metaTitle">
             <Input
               id="metaTitle"
               name="metaTitle"
               defaultValue={initialData?.metaTitle || ""}
               placeholder="글라스울 단열재 | (주)성원기업사"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label
-              htmlFor="seoKeywords"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              SEO 키워드
-            </label>
+          <FormField label="SEO 키워드" htmlFor="seoKeywords">
             <Input
               id="seoKeywords"
               name="seoKeywords"
               defaultValue={initialData?.seoKeywords || ""}
               placeholder="글라스울, 유리섬유단열재, 보온재"
             />
-          </div>
+          </FormField>
         </div>
 
-        <div className="mt-4">
-          <label
-            htmlFor="metaDescription"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            메타 설명
-          </label>
+        <FormField label="메타 설명" htmlFor="metaDescription" className="mt-4">
           <Textarea
             id="metaDescription"
             name="metaDescription"
@@ -200,30 +166,18 @@ export function TypeForm({ initialData }: TypeFormProps) {
             defaultValue={initialData?.metaDescription || ""}
             placeholder="검색엔진에 표시될 설명 (160자 이내)"
           />
-        </div>
+        </FormField>
 
-        <div className="mt-4">
-          <label
-            htmlFor="pageTitle"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            페이지 제목
-          </label>
+        <FormField label="페이지 제목" htmlFor="pageTitle" className="mt-4">
           <Input
             id="pageTitle"
             name="pageTitle"
             defaultValue={initialData?.pageTitle || ""}
             placeholder="글라스울 단열재"
           />
-        </div>
+        </FormField>
 
-        <div className="mt-4">
-          <label
-            htmlFor="pageDescription"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            페이지 설명
-          </label>
+        <FormField label="페이지 설명" htmlFor="pageDescription" className="mt-4">
           <Textarea
             id="pageDescription"
             name="pageDescription"
@@ -231,7 +185,7 @@ export function TypeForm({ initialData }: TypeFormProps) {
             defaultValue={initialData?.pageDescription || ""}
             placeholder="페이지에 표시될 상세 설명"
           />
-        </div>
+        </FormField>
       </div>
 
       <div className="flex justify-end gap-4">

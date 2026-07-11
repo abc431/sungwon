@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -69,13 +70,7 @@ export function ContentForm({ contentType, initialData }: ContentFormProps) {
         </div>
       )}
 
-      <div>
-        <label
-          htmlFor="title"
-          className="mb-2 block text-sm font-medium text-slate-700"
-        >
-          제목 <span className="text-red-500">*</span>
-        </label>
+      <FormField label="제목" htmlFor="title" required>
         <Input
           id="title"
           name="title"
@@ -83,15 +78,9 @@ export function ContentForm({ contentType, initialData }: ContentFormProps) {
           defaultValue={initialData?.title || ""}
           placeholder="제목을 입력하세요"
         />
-      </div>
+      </FormField>
 
-      <div>
-        <label
-          htmlFor="date"
-          className="mb-2 block text-sm font-medium text-slate-700"
-        >
-          날짜 <span className="text-red-500">*</span>
-        </label>
+      <FormField label="날짜" htmlFor="date" required>
         <Input
           id="date"
           name="date"
@@ -101,15 +90,9 @@ export function ContentForm({ contentType, initialData }: ContentFormProps) {
             initialData?.date || new Date().toISOString().split("T")[0]
           }
         />
-      </div>
+      </FormField>
 
-      <div>
-        <label
-          htmlFor="content"
-          className="mb-2 block text-sm font-medium text-slate-700"
-        >
-          내용
-        </label>
+      <FormField label="내용" htmlFor="content">
         <Textarea
           id="content"
           name="content"
@@ -117,7 +100,7 @@ export function ContentForm({ contentType, initialData }: ContentFormProps) {
           defaultValue={initialData?.content || ""}
           placeholder="내용을 입력하세요"
         />
-      </div>
+      </FormField>
 
       <div className="flex justify-end gap-4">
         <Button type="button" variant="outline" onClick={() => router.back()}>

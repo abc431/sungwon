@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Download } from "lucide-react";
 import prisma from "@/lib/prisma";
 import { formatDate } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 import { QuoteStatusSelect } from "@/components/admin/quote-status-select";
 
 interface Props {
@@ -54,7 +55,7 @@ export default async function AdminQuoteDetailPage({ params }: Props) {
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl bg-white p-6 shadow-sm">
+        <Card className="p-6">
           <h2 className="text-lg font-semibold text-slate-900">고객 정보</h2>
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
@@ -87,9 +88,9 @@ export default async function AdminQuoteDetailPage({ params }: Props) {
               </dd>
             </div>
           </dl>
-        </div>
+        </Card>
 
-        <div className="rounded-xl bg-white p-6 shadow-sm">
+        <Card className="p-6">
           <h2 className="text-lg font-semibold text-slate-900">요청 사양</h2>
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
@@ -121,14 +122,14 @@ export default async function AdminQuoteDetailPage({ params }: Props) {
               </div>
             )}
           </dl>
-        </div>
+        </Card>
 
-        <div className="rounded-xl bg-white p-6 shadow-sm lg:col-span-2">
+        <Card className="p-6 lg:col-span-2">
           <h2 className="text-lg font-semibold text-slate-900">문의 내용</h2>
           <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
             {quote.comment || "문의 내용이 없습니다."}
           </p>
-        </div>
+        </Card>
       </div>
     </div>
   );

@@ -2,6 +2,16 @@ import Link from "next/link";
 import { Plus, Edit } from "lucide-react";
 import { formatDateShort } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableEmpty,
+} from "@/components/ui/table";
 import { DeleteButton } from "@/components/admin/delete-button";
 import type { ContentConfig } from "@/lib/content/config";
 
@@ -30,73 +40,60 @@ export async function AdminContentList({ config }: Props) {
         </Button>
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-xl bg-white shadow-sm">
-        <table className="min-w-full divide-y divide-slate-200">
-          <thead className="bg-slate-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                ID
-              </th>
-              <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                제목
-              </th>
-              <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                날짜
-              </th>
-              <th className="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500">
-                관리
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-200">
-            {items.length > 0 ? (
-              items.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-50">
-                  <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-500">
-                    #{item.id}
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-slate-900">
-                      {item.title}
-                    </div>
-                    {item.content && (
-                      <div className="mt-1 line-clamp-1 text-sm text-slate-500">
-                        {item.content}
-                      </div>
-                    )}
-                  </td>
-                  <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                    {formatDateShort(item.date)}
-                  </td>
-                  <td className="whitespace-nowrap px-6 py-4 text-right text-sm">
-                    <div className="flex items-center justify-end gap-2">
-                      <Link
-                        href={`${config.adminPath}/${item.id}/edit`}
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-                        title="수정"
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Link>
-                      <DeleteButton
-                        endpoint={`/api/admin/${config.key}/${item.id}`}
-                      />
-                    </div>
-                  </td>
-                </tr>
-              ))
-            ) : (
+      <Card className="mt-8 overflow-hidden">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
               <tr>
-                <td
-                  colSpan={4}
-                  className="px-6 py-12 text-center text-sm text-slate-500"
-                >
-                  {labels.empty}
-                </td>
+                <TableHead>ID</TableHead>
+                <TableHead>제목</TableHead>
+                <TableHead>날짜</TableHead>
+                <TableHead align="right">관리</TableHead>
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {items.length > 0 ? (
+                items.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell className="text-slate-500">
+                      #{item.id}
+                    </TableCell>
+                    <TableCell className="whitespace-normal">
+                      <div className="text-sm font-medium text-slate-900">
+                        {item.title}
+                      </div>
+                      {item.content && (
+                        <div className="mt-1 line-clamp-1 text-sm text-slate-500">
+                          {item.content}
+                        </div>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-slate-600">
+                      {formatDateShort(item.date)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <Link
+                          href={`${config.adminPath}/${item.id}/edit`}
+                          className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                          title="수정"
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Link>
+                        <DeleteButton
+                          endpoint={`/api/admin/${config.key}/${item.id}`}
+                        />
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableEmpty colSpan={4}>{labels.empty}</TableEmpty>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      </Card>
     </div>
   );
 }
